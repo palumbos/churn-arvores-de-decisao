@@ -6,9 +6,11 @@ import math
 from pathlib import Path
 
 from .rules import predicts_churn
+from .variants import predict_branching, predict_initial
 
 
 COLUMNS = ("Contract", "OnlineSecurity", "tenure", "MonthlyCharges", "Churn")
+MODELS = {"final": predicts_churn, "initial": predict_initial, "branching": predict_branching}
 
 
 def read_csv(path):
@@ -99,6 +101,7 @@ def print_report(counts):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arquivo", type=Path, help="arquivo .csv ou .xlsx")
+    parser.add_argument("--model", choices=MODELS, default="final", help="variante da árvore")
     parser.add_argument("--baseline", action="store_true", help="compara com retenção constante")
     args = parser.parse_args()
     readers = {".csv": read_csv, ".xlsx": read_xlsx}
@@ -106,7 +109,7 @@ def main():
     if reader is None:
         parser.error("informe um arquivo .csv ou .xlsx")
     try:
-        counts = evaluate(reader(args.arquivo))
+        counts = evaluate(reader(args.arquivo), MODELS[args.model])
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
