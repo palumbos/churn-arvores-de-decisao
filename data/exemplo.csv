@@ -1,0 +1,9 @@
+Contract,OnlineSecurity,tenure,MonthlyCharges,Churn
+Month-to-month,No,3,720,Yes
+Month-to-month,Yes,14,1180,No
+One year,No,12,1500,Yes
+One year,No,36,1501,No
+One year,No,37,1400,Yes
+One year,No internet service,8,420,Yes
+One year,Yes,26,980,No
+Two year,No,45,1320,No
